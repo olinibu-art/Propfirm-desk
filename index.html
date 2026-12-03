@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prop Desk">
+<meta name="theme-color" content="#050a18">
+<title>Prop Desk</title>
+<style>
+:root{--bg:#050a18;--c1:#0b1430;--c2:#111c3e;--ln:rgba(255,255,255,.07);--tx:#eaf0ff;--mu:#7f8db3;--g:#19e3a0;--g2:#0aa874;--r:#ff5a6e;--y:#f5b84a;--b:#5b8cff;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{padding:calc(var(--sat) + 18px) 16px calc(var(--sab) + 96px);min-height:100vh;background:radial-gradient(120% 50% at 80% -10%,#10225a55,transparent),var(--bg)}
+h1{font-size:30px;margin:6px 0 2px;letter-spacing:-.02em}
+h2{font-size:19px;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:13px;color:var(--mu);font-weight:600;margin:24px 2px 10px}
+.sub{color:var(--mu);margin:0 0 18px;font-size:14px}
+.card{background:linear-gradient(160deg,var(--c2),var(--c1));border:1px solid var(--ln);border-radius:20px;padding:16px;margin-bottom:12px;display:block;position:relative}
+.card b{display:block;font-size:20px;margin-top:6px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lbl{font-size:11px;color:var(--mu);font-weight:600;letter-spacing:.03em}
+.big{font-size:30px!important}
+.live{background:linear-gradient(150deg,#12c98e,#06694a);border-color:#3dffc0aa;box-shadow:0 12px 40px -12px #19e3a0aa;color:#fff;animation:glow 3s ease-in-out infinite alternate}
+.live .lbl{color:#d3fff0}
+@keyframes glow{to{box-shadow:0 12px 50px -8px #19e3a0dd}}
+.pill{display:inline-block;margin-top:8px;font-size:12px;background:#0003;border-radius:99px;padding:4px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .card{margin:0}.grid2{margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--c1);border:1px solid var(--ln);border-radius:16px;padding:12px 10px;text-align:center}
+.tile b{font-size:22px;display:block}.tile span{font-size:11px;color:var(--mu)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fcap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.fcap div{background:#ffffff08;border-radius:12px;padding:8px 10px;font-size:11px;color:var(--mu)}
+.fcap i{display:block;font-style:normal;color:var(--tx);font-size:13px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.fcap .lv i{color:var(--g)}
+.tot{margin-top:10px;font-size:13px;color:var(--mu)}.tot b{display:inline;font-size:14px;color:var(--tx);margin:0}
+.btn{appearance:none;border:0;border-radius:14px;min-height:48px;padding:0 18px;font:600 15px inherit;font-family:inherit;color:#02150e;background:linear-gradient(135deg,var(--g),#0fc88a);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.sec{background:var(--c2);color:var(--tx);border:1px solid var(--ln)}
+.btn.red{background:#ff5a6e22;color:var(--r);border:1px solid #ff5a6e55}
+.btn.full{width:100%}
+.ib{appearance:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--c2);color:var(--tx);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ib.d{color:var(--r)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.Challenge{background:#5b8cff22;color:var(--b)}.SIM{background:#f5b84a22;color:var(--y)}.Live{background:#19e3a022;color:var(--g)}
+.bf{appearance:none;border:0;border-radius:14px;min-height:46px;width:100%;font:700 14px inherit;font-family:inherit;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.bf.ok{background:#19e3a026;color:var(--g);border:1px solid #19e3a066}
+.bf.no{background:#ff5a6e22;color:var(--r);border:1px solid #ff5a6e66}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:12px;font-size:13px;color:var(--mu)}
+.meta span b{display:inline;font-size:13px;color:var(--tx);margin:0;font-weight:500}
+.note{margin-top:10px;font-size:13px;color:var(--mu);border-top:1px solid var(--ln);padding-top:10px;white-space:pre-wrap;word-break:break-word}
+.empty{text-align:center;color:var(--mu);padding:30px 10px;border:1px dashed var(--ln);border-radius:20px;margin-bottom:12px;font-size:14px}
+.empty .btn{margin-top:14px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--g);font-weight:600;background:none;border:0;font:600 15px inherit;font-family:inherit;padding:8px 0;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#070e24ee;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--ln);padding:8px 6px calc(var(--sab) + 6px);z-index:20}
+nav button{appearance:none;background:none;border:0;color:var(--mu);font:600 10.5px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;cursor:pointer;transition:color .2s}
+nav button.on{color:var(--g)}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:12px;font-weight:600}
+input,select,textarea{width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;color:var(--tx);font:16px inherit;font-family:inherit;padding:12px;min-height:48px;outline:none;appearance:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g)}
+textarea{min-height:80px;resize:vertical}
+.ov{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:flex-end}
+.ov.on{display:flex;animation:fi .2s}
+.sh{width:100%;max-height:92vh;overflow-y:auto;background:var(--c1);border-radius:26px 26px 0 0;border:1px solid var(--ln);padding:22px 18px calc(var(--sab) + 22px);animation:up .25s ease-out}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@keyframes fi{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;color:var(--mu);font-weight:600;text-align:left;padding:0 4px 8px}
+td{padding:4px}td:first-child{font-weight:700;white-space:nowrap}
+td input{margin:0;padding:8px;min-height:44px;text-align:right}
+.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 90px);transform:translateX(-50%);background:#e9fff6;color:#02150e;padding:12px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:60;max-width:90%;text-align:center;animation:fi .2s}
+.toast.err{background:#ffe3e6;color:#7a0716}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<nav id="nav"></nav>
+<div class="ov" id="ov"><div id="sheet" style="width:100%"></div></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>
+(function(){
+'use strict';
+var KEY='propdesk.v1',STAGES=['Challenge','SIM','Live'];
+var P={home:'M3 11l9-8 9 8v10H3z',firms:'M4 21V5l8-2v18M12 9h8v12M7 9h2M7 13h2M7 17h2',risk:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',stats:'M5 20V10M12 20V4M19 20v-7',data:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6',plus:'M12 5v14M5 12h14',edit:'M4 20h4L19 9l-4-4L4 16z',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',back:'M15 5l-7 7 7 7',chev:'M9 5l7 7-7 7'};
+var TABS=[['home','Acasă'],['firms','Firme'],['risk','Risc'],['stats','Statistici'],['data','Date']];
+var S=load(),ui={tab:'home',firm:null},pending=null;
+function $(i){return document.getElementById(i)}
+function ic(n){return '<svg viewBox="0 0 24 24"><path d="'+P[n]+'"/></svg>'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return '$'+Number(n||0).toLocaleString('en-US')}
+function sz(n){return n>=1000?(n/1000)+'K':String(n)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function empty(){return {firms:[],accounts:[],sizes:[50000,100000,150000],rules:{}}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.firms)&&Array.isArray(d.accounts))return norm(d)}catch(e){}return empty()}
+function norm(d){var o=empty();o.firms=d.firms.filter(function(f){return f&&f.id&&f.name}).map(function(f){return {id:String(f.id),name:String(f.name)}});
+var ids=o.firms.map(function(f){return f.id});
+o.accounts=d.accounts.filter(function(a){return a&&ids.indexOf(String(a.firmId))>-1&&STAGES.indexOf(a.stage)>-1}).map(function(a){return {id:String(a.id||uid()),firmId:String(a.firmId),name:String(a.name||''),size:+a.size||0,stage:a.stage,risk:a.risk===''||a.risk==null?'':+a.risk,buffer:a.buffer==='COMPLET'?'COMPLET':'INCOMPLET',platform:String(a.platform||''),copier:String(a.copier||''),date:String(a.date||''),notes:String(a.notes||'')}});
+if(Array.isArray(d.sizes))o.sizes=d.sizes.map(Number).filter(function(n){return n>0});
+if(d.rules&&typeof d.rules==='object')o.rules=d.rules;
+o.accounts.forEach(function(a){if(o.sizes.indexOf(a.size)<0)o.sizes.push(a.size)});
+o.sizes.sort(function(a,b){return a-b});return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Nu s-a putut salva (spațiu insuficient sau mod privat)',1);return false}}
+function toast(m,err){var t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+function rule(size,stage){var r=S.rules[size];if(!r||r[stage]===''||r[stage]==null)return null;return +r[stage]}
+function cap(fid){var r={Challenge:0,SIM:0,Live:0,n:0,c:{Challenge:0,SIM:0,Live:0}};S.accounts.forEach(function(a){if(fid&&a.firmId!==fid)return;r[a.stage]+=a.size;r.c[a.stage]++;r.n++});r.total=r.Challenge+r.SIM+r.Live;return r}
+function firmAccs(id){return S.accounts.filter(function(a){return a.firmId===id})}
+function fcap(c){return '<div class="fcap"><div>Challenge<i>'+money(c.Challenge)+'</i></div><div>SIM<i>'+money(c.SIM)+'</i></div><div class="lv">Live<i>'+money(c.Live)+'</i></div></div><div class="tot">Total: <b>'+money(c.total)+'</b></div>'}
+
+/* ---------- views ---------- */
+function vHome(){var t=cap(),h='<h1>Prop Desk</h1><p class="sub">Panou general</p>';
+h+='<div class="grid2"><div class="card"><span class="lbl">CAPITAL TOTAL CHALLENGE</span><b>'+money(t.Challenge)+'</b></div><div class="card"><span class="lbl">CAPITAL TOTAL SIM</span><b>'+money(t.SIM)+'</b></div></div>';
+h+='<div class="card live"><span class="lbl">CAPITAL TOTAL LIVE</span><b class="big">'+money(t.Live)+'</b><span class="pill">'+t.c.Live+' conturi Live</span></div>';
+h+='<div class="card"><span class="lbl">CAPITAL TOTAL GENERAL</span><b class="big">'+money(t.total)+'</b></div>';
+h+='<div class="tiles"><div class="tile"><b>'+S.firms.length+'</b><span>Prop firms</span></div><div class="tile"><b>'+t.n+'</b><span>Conturi</span></div><div class="tile"><b>'+t.c.Challenge+'</b><span>Challenge</span></div><div class="tile"><b>'+t.c.SIM+'</b><span>SIM</span></div><div class="tile"><b style="color:var(--g)">'+t.c.Live+'</b><span>Live</span></div></div>';
+h+='<h3>Capital pe prop firm</h3>';
+if(!S.firms.length)h+='<div class="empty">Nu ai nicio prop firm încă.<br><button class="btn" data-act="addFirm">'+ic('plus')+'Adaugă prima firmă</button></div>';
+S.firms.forEach(function(f){h+='<div class="card" data-act="openFirm" data-id="'+f.id+'"><div class="row"><b style="margin:0">'+esc(f.name)+'</b><span class="chip Live">'+firmAccs(f.id).length+' conturi</span></div>'+fcap(cap(f.id))+'</div>'});
+return h}
+function vFirms(){if(ui.firm)return vFirm();var h='<div class="row"><h1>Prop firms</h1><button class="ib" data-act="addFirm" aria-label="Adaugă firmă">'+ic('plus')+'</button></div><p class="sub">Atinge o firmă pentru a vedea conturile</p>';
+if(!S.firms.length)h+='<div class="empty">Adaugă prima prop firm.<br><button class="btn" data-act="addFirm">'+ic('plus')+'Adaugă firmă</button></div>';
+S.firms.forEach(function(f){var c=cap(f.id);h+='<div class="card"><div class="row"><div data-act="openFirm" data-id="'+f.id+'" style="flex:1;min-height:44px;cursor:pointer"><b style="margin:0">'+esc(f.name)+'</b><span class="lbl">'+c.n+' conturi · C '+c.c.Challenge+' · S '+c.c.SIM+' · L '+c.c.Live+'</span></div><button class="ib" data-act="editFirm" data-id="'+f.id+'" aria-label="Redenumește">'+ic('edit')+'</button><button class="ib d" data-act="delFirm" data-id="'+f.id+'" aria-label="Șterge">'+ic('trash')+'</button></div>'+fcap(c)+'<div style="margin-top:12px"><button class="btn sec full" data-act="openFirm" data-id="'+f.id+'">Vezi conturile '+ic('chev')+'</button></div></div>'});
+return h}
+function vFirm(){var f=S.firms.find(function(x){return x.id===ui.firm});if(!f){ui.firm=null;return vFirms()}
+var accs=firmAccs(f.id),h='<button class="back" data-act="back">'+ic('back')+'Firme</button><div class="row"><h1>'+esc(f.name)+'</h1><button class="ib" data-act="addAcc" aria-label="Adaugă cont">'+ic('plus')+'</button></div><p class="sub">'+accs.length+' conturi</p><div class="card" style="padding:14px">'+fcap(cap(f.id))+'</div>';
+h+='<button class="btn full" data-act="addAcc" style="margin-bottom:16px">'+ic('plus')+'Adaugă cont</button>';
+if(!accs.length)h+='<div class="empty">Niciun cont la această firmă.</div>';
+accs.forEach(function(a,i){var ok=a.buffer==='COMPLET';
+h+='<div class="card"><div class="row"><div><b style="margin:0;font-size:17px">'+esc(a.name)+'</b><span class="lbl">'+sz(a.size)+' · '+money(a.size)+'</span></div><span class="chip '+a.stage+'">'+a.stage+'</span></div>'
++'<div class="meta"><span>Risk/trade: <b>'+(a.risk===''?'—':money(a.risk))+'</b></span><span>Platformă: <b>'+(esc(a.platform)||'—')+'</b></span><span>Copier: <b>'+(esc(a.copier)||'—')+'</b></span><span>Achiziție: <b>'+(a.date?new Date(a.date+'T00:00').toLocaleDateString('ro-RO'):'—')+'</b></span></div>'
++(a.notes?'<div class="note">'+esc(a.notes)+'</div>':'')
++'<button class="bf '+(ok?'ok':'no')+'" data-act="buf" data-id="'+a.id+'"><span class="dot"></span>Buffer '+(ok?'COMPLET':'INCOMPLET')+'</button>'
++'<div class="btns"><button class="btn sec" data-act="editAcc" data-id="'+a.id+'">'+ic('edit')+'Editează</button><button class="btn red" data-act="delAcc" data-id="'+a.id+'">'+ic('trash')+'Șterge</button></div></div>'});
+return h}
+function vRisk(){var h='<h1>Risk settings</h1><p class="sub">Risc per trade (USD), în funcție de mărime și stadiu. Modificarea unei valori actualizează toate conturile corespunzătoare.</p><div class="card"><table><tr><th>Mărime</th><th>Challenge</th><th>SIM</th><th>Live</th><th></th></tr>';
+S.sizes.forEach(function(s){var r=S.rules[s]||{};h+='<tr><td>'+sz(s)+'</td>'+STAGES.map(function(g){return '<td><input type="number" inputmode="decimal" min="0" step="any" placeholder="—" data-rs="'+s+'" data-rg="'+g+'" value="'+(r[g]==null?'':esc(r[g]))+'"></td>'}).join('')+'<td><button class="ib d" data-act="delSize" data-id="'+s+'" aria-label="Șterge mărimea" style="width:38px;height:38px">'+ic('trash')+'</button></td></tr>'});
+h+='</table></div><h3>Mărime nouă de cont</h3><div class="row" style="align-items:stretch"><input id="newSize" type="number" inputmode="numeric" min="1" placeholder="ex. 200000 (USD)" style="margin:0"><button class="btn" data-act="addSize" style="flex:none">'+ic('plus')+'Adaugă</button></div>';return h}
+function vStats(){var t=cap(),h='<h1>Statistici capital</h1><p class="sub">Calculat automat din conturi</p>';
+if(!S.firms.length)h+='<div class="empty">Adaugă firme și conturi pentru a vedea statisticile.</div>';
+S.firms.forEach(function(f){h+='<div class="card"><b style="margin:0">'+esc(f.name)+'</b>'+fcap(cap(f.id))+'</div>'});
+h+='<h3>Totaluri generale</h3><div class="card live"><span class="lbl">TOTAL GENERAL</span><b class="big">'+money(t.total)+'</b>'+'<div class="fcap"><div style="background:#0003;color:#d3fff0">Challenge<i style="color:#fff">'+money(t.Challenge)+'</i></div><div style="background:#0003;color:#d3fff0">SIM<i style="color:#fff">'+money(t.SIM)+'</i></div><div style="background:#0003;color:#d3fff0">Live<i style="color:#fff">'+money(t.Live)+'</i></div></div></div>';return h}
+function vData(){return '<h1>Date</h1><p class="sub">Backup și restaurare. Datele sunt salvate local pe acest dispozitiv.</p><div class="card"><b style="margin:0">Export JSON</b><p class="sub" style="margin:6px 0 12px">Descarcă toate datele într-un fișier.</p><button class="btn full" data-act="export">Exportă datele</button></div><div class="card"><b style="margin:0">Import JSON</b><p class="sub" style="margin:6px 0 12px">Înlocuiește datele curente cu un backup.</p><button class="btn sec full" data-act="import">Alege fișier backup</button></div><div class="card" style="border-color:#ff5a6e44"><b style="margin:0;color:var(--r)">Resetare date</b><p class="sub" style="margin:6px 0 12px">Șterge definitiv firmele, conturile și setările de risc.</p><button class="btn red full" data-act="reset">Resetează tot</button></div>'}
+function render(keepScroll){var y=window.scrollY;$('view').innerHTML=({home:vHome,firms:vFirms,risk:vRisk,stats:vStats,data:vData})[ui.tab]();
+$('nav').innerHTML=TABS.map(function(t){return '<button class="'+(t[0]===ui.tab?'on':'')+'" data-act="tab" data-id="'+t[0]+'">'+ic(t[0])+t[1]+'</button>'}).join('');
+window.scrollTo(0,keepScroll?y:0)}
+
+/* ---------- sheets ---------- */
+function sheet(h){$('sheet').innerHTML='<div class="sh">'+h+'</div>';$('ov').classList.add('on')}
+function closeSheet(){$('ov').classList.remove('on');$('sheet').innerHTML=''}
+function ask(msg,label,fn){pending=fn;sheet('<h2>Confirmare</h2><p class="sub">'+msg+'</p><div class="btns"><button class="btn sec" data-act="close">Anulează</button><button class="btn red" data-act="yes">'+label+'</button></div>')}
+function firmForm(id){var f=id?S.firms.find(function(x){return x.id===id}):null;
+sheet('<h2>'+(f?'Redenumește firma':'Firmă nouă')+'</h2><form id="ff" data-id="'+(id||'')+'"><label>Nume prop firm<input name="name" required maxlength="40" autocomplete="off" value="'+esc(f?f.name:'')+'"></label><div class="btns"><button type="button" class="btn sec" data-act="close">Anulează</button><button class="btn" type="submit">Salvează</button></div></form>')}
+function accForm(id){var a=id?S.accounts.find(function(x){return x.id===id}):null,f=S.firms.find(function(x){return x.id===ui.firm});
+var v=a||{name:'',size:'',stage:'Challenge',risk:'',buffer:'INCOMPLET',platform:'',copier:'',date:'',notes:''};
+sheet('<h2>'+(a?'Editează cont':'Cont nou')+' · '+esc(f.name)+'</h2><form id="af" data-id="'+(id||'')+'"><label>Nume / ID cont<input name="name" maxlength="60" placeholder="Cont '+(firmAccs(f.id).length+1)+'" value="'+esc(v.name)+'"></label>'
++'<label>Mărime cont (USD)<input name="size" type="number" inputmode="numeric" min="1" required list="sl" value="'+esc(v.size)+'"></label><datalist id="sl">'+S.sizes.map(function(s){return '<option value="'+s+'">'}).join('')+'</datalist>'
++'<label>Stadiu<select name="stage">'+STAGES.map(function(g){return '<option'+(g===v.stage?' selected':'')+'>'+g+'</option>'}).join('')+'</select></label>'
++'<label>Risk per trade (USD)<input name="risk" type="number" inputmode="decimal" min="0" step="any" value="'+esc(v.risk)+'"></label>'
++'<label>Buffer<select name="buffer"><option value="COMPLET"'+(v.buffer==='COMPLET'?' selected':'')+'>COMPLET</option><option value="INCOMPLET"'+(v.buffer!=='COMPLET'?' selected':'')+'>INCOMPLET</option></select></label>'
++'<label>Platformă<input name="platform" maxlength="40" value="'+esc(v.platform)+'"></label><label>Copier Group<input name="copier" maxlength="40" value="'+esc(v.copier)+'"></label><label>Data achiziției<input name="date" type="date" value="'+esc(v.date)+'"></label><label>Observații<textarea name="notes" maxlength="500">'+esc(v.notes)+'</textarea></label>'
++'<div class="btns"><button type="button" class="btn sec" data-act="close">Anulează</button><button class="btn" type="submit">Salvează</button></div></form>')}
+
+/* ---------- actions ---------- */
+var A={
+tab:function(id){ui.tab=id;ui.firm=null;render()},
+openFirm:function(id){ui.tab='firms';ui.firm=id;render()},
+back:function(){ui.firm=null;render()},
+addFirm:function(){firmForm()},editFirm:function(id){firmForm(id)},
+delFirm:function(id){var f=S.firms.find(function(x){return x.id===id});if(firmAccs(id).length)return toast('Șterge mai întâi conturile firmei „'+f.name+'”',1);
+ask('Ștergi firma <b>'+esc(f.name)+'</b>?','Șterge',function(){S.firms=S.firms.filter(function(x){return x.id!==id});save();closeSheet();render(1);toast('Firmă ștearsă')})},
+addAcc:function(){accForm()},editAcc:function(id){accForm(id)},
+delAcc:function(id){var a=S.accounts.find(function(x){return x.id===id});ask('Ștergi contul <b>'+esc(a.name)+'</b>?','Șterge',function(){S.accounts=S.accounts.filter(function(x){return x.id!==id});save();closeSheet();render(1);toast('Cont șters')})},
+buf:function(id){var a=S.accounts.find(function(x){return x.id===id});a.buffer=a.buffer==='COMPLET'?'INCOMPLET':'COMPLET';save();render(1)},
+addSize:function(){var n=Math.round(+$('newSize').value);if(!(n>0))return toast('Introdu o mărime validă',1);if(S.sizes.indexOf(n)>-1)return toast('Mărimea există deja',1);S.sizes.push(n);S.sizes.sort(function(a,b){return a-b});S.rules[n]={Challenge:'',SIM:'',Live:''};save();render(1);toast('Mărime adăugată')},
+delSize:function(id){var n=+id,used=S.accounts.filter(function(a){return a.size===n}).length;ask('Elimini mărimea <b>'+sz(n)+'</b> din regulile de risc?'+(used?' Cele '+used+' conturi existente rămân neschimbate.':''),'Elimină',function(){S.sizes=S.sizes.filter(function(x){return x!==n});delete S.rules[n];save();closeSheet();render(1)})},
+export:function(){try{var b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='prop-desk-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('Backup exportat')}catch(e){toast('Export eșuat',1)}},
+import:function(){$('file').click()},
+reset:function(){ask('Ștergi <b>toate</b> datele (firme, conturi, setări de risc)? Acțiunea nu poate fi anulată.','Șterge tot',function(){S=empty();save();ui.firm=null;closeSheet();render();toast('Date resetate')})},
+close:closeSheet,
+yes:function(){var f=pending;pending=null;if(f)f()}
+};
+document.addEventListener('click',function(e){
+if(e.target===$('ov'))return closeSheet();
+var el=e.target.closest('[data-act]');if(!el)return;var b=e.target.closest('button');
+if(el.getAttribute('data-act')==='openFirm'&&b&&b!==el&&b.getAttribute('data-act')!=='openFirm')return;
+var fn=A[el.getAttribute('data-act')];if(fn)fn(el.getAttribute('data-id'))});
+document.addEventListener('submit',function(e){e.preventDefault();var f=e.target,d=new FormData(f),id=f.getAttribute('data-id');
+if(f.id==='ff'){var name=d.get('name').trim();if(!name)return toast('Introdu un nume',1);
+if(S.firms.some(function(x){return x.id!==id&&x.name.toLowerCase()===name.toLowerCase()}))return toast('Firma există deja',1);
+if(id)S.firms.find(function(x){return x.id===id}).name=name;else S.firms.push({id:uid(),name:name});
+save();closeSheet();render(1);toast('Salvat')}
+if(f.id==='af'){var size=Math.round(+d.get('size'));if(!(size>0))return toast('Mărime invalidă',1);
+var rk=d.get('risk');
+var o={name:d.get('name').trim()||('Cont '+(firmAccs(ui.firm).length+(id?0:1))),size:size,stage:d.get('stage'),risk:rk===''?'':+rk,buffer:d.get('buffer'),platform:d.get('platform').trim(),copier:d.get('copier').trim(),date:d.get('date'),notes:d.get('notes').trim()};
+if(id){Object.assign(S.accounts.find(function(x){return x.id===id}),o)}else{o.id=uid();o.firmId=ui.firm;S.accounts.push(o)}
+if(S.sizes.indexOf(size)<0){S.sizes.push(size);S.sizes.sort(function(a,b){return a-b});S.rules[size]={Challenge:'',SIM:'',Live:''}}
+save();closeSheet();render(1);toast('Cont salvat')}});
+document.addEventListener('change',function(e){var t=e.target;
+if(t.hasAttribute('data-rs')){var s=t.getAttribute('data-rs'),g=t.getAttribute('data-rg'),v=t.value.trim();
+if(v!==''&&(isNaN(+v)||+v<0)){toast('Valoare invalidă',1);return render(1)}
+if(!S.rules[s])S.rules[s]={Challenge:'',SIM:'',Live:''};S.rules[s][g]=v===''?'':+v;var n=0;
+if(v!=='')S.accounts.forEach(function(a){if(a.size===+s&&a.stage===g){a.risk=+v;n++}});
+save();render(1);toast(n?'Risc actualizat la '+n+' conturi':'Regulă salvată')}
+if(t.form&&t.form.id==='af'&&(t.name==='size'||t.name==='stage')){var r=rule(Math.round(+t.form.size.value),t.form.stage.value);if(r!==null)t.form.risk.value=r}
+if(t.id==='file'){var fl=t.files[0];t.value='';if(!fl)return;var rd=new FileReader();
+rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||!Array.isArray(d.firms)||!Array.isArray(d.accounts))throw 0;var nd=norm(d);
+ask('Importi backup-ul ('+nd.firms.length+' firme, '+nd.accounts.length+' conturi)? Datele curente vor fi înlocuite.','Importă',function(){S=nd;if(save()){ui.firm=null;closeSheet();render();toast('Backup importat')}})}catch(x){toast('Fișier de backup invalid',1)}};
+rd.onerror=function(){toast('Nu s-a putut citi fișierul',1)};rd.readAsText(fl)}});
+document.addEventListener('input',function(e){var t=e.target;if(t.form&&t.form.id==='af'&&t.name==='size'){var r=rule(Math.round(+t.value),t.form.stage.value);if(r!==null)t.form.risk.value=r}});
+render();
+})();
+</script>
+</body>
+</html>
